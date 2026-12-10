@@ -19,6 +19,12 @@ You, from the kitchen floor
 
 
 def main() -> None:
+    # Guard the letter form and the length limit before writing anything,
+    # so a future edit that breaks either fails loudly instead of shipping.
+    if not LETTER.startswith("Dear ") or "Still learning," not in LETTER:
+        raise ValueError("entry must keep its greeting and sign-off")
+    if len(LETTER) >= 1000:
+        raise ValueError(f"entry is {len(LETTER)} characters, limit is under 1000")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(LETTER, encoding="utf-8")
